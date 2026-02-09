@@ -1,5 +1,9 @@
 # Cubie - Educational Platform
 
+[English](#) | [日本語](README-ja.md)
+
+---
+
 A comprehensive web-based educational management system with real-time chat, homework tracking, grade analytics, and student-parent-teacher collaboration features.
 
 ## 🎯 Features
@@ -279,7 +283,8 @@ lsof -ti:5001 | xargs kill -9
 **Made with ❤️ for educational institutions**
 
 ### Copyright and Usage
-Copyright is reserved exclusively to the Cubie production team. Unauthorized copying, distribution, modification, or use of this software, in whole or in part, is not permitted without prior written consent from the Impacto production team.
+
+Copyright is reserved exclusively to the Cubie production team. Unauthorized copying, distribution, modification, or use of this software, in whole or in part, is not permitted without prior written consent from the Cubie production team.
 
 Legal Consequences of Unauthorized Use: Unauthorized use, reproduction, distribution, or modification of this software may result in legal action, including but not limited to:
 

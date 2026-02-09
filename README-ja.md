@@ -1,5 +1,9 @@
 # Cubie - 教育管理プラットフォーム
 
+[English](README.md) | [日本語](#)
+
+---
+
 教師、生徒、保護者が連携できる包括的な教育管理システム。リアルタムチャット、宿題管理、成績分析、出欠管理などの機能を備えています。
 
 ## 🎯 主な機能
@@ -18,6 +22,7 @@
 ## 📋 技術スタック
 
 ### フロントエンド
+
 - **フレームワーク**: React 18+ × Vite
 - **状態管理**: React Context API
 - **UIコンポーネント**: Material-UI (MUI)
@@ -27,6 +32,7 @@
 - **PDF ビューワー**: pdfjs-dist
 
 ### バックエンド
+
 - **実行環境**: Node.js
 - **フレームワーク**: Express.js
 - **データベース**: MongoDB × Mongoose ODM
@@ -36,6 +42,7 @@
 - **AI API**: Google Gemini API
 
 ### チャットサーバー
+
 - **フレームワーク**: Node.js + Express
 - **リアルタイム通信**: Socket.IO
 - **データベース**: MongoDB
@@ -43,6 +50,7 @@
 ## 🚀 セットアップ方法
 
 ### 必要な環境
+
 - Node.js v16以上
 - npm または yarn
 - MongoDB Atlasアカウント（またはローカルMongoDB）
@@ -52,12 +60,14 @@
 ### インストール
 
 1. **リポジトリをクローン**
+
 ```bash
 git clone https://github.com/yourname/cubie_project3.git
 cd cubie_project3
 ```
 
 2. **依存パッケージをインストール**
+
 ```bash
 npm install
 ```
@@ -69,6 +79,7 @@ workspaceの設定により、client、server、chat-serverすべての依存パ
 各サービスの`.env`ファイルを作成してください。
 
 #### サーバー設定（`/server/.env`）
+
 ```env
 # データベース
 MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/cubie
@@ -100,6 +111,7 @@ APP_SERVICES_APP_ID=your_app_id
 ```
 
 #### チャットサーバー設定（`/chat-server/.env`）
+
 ```env
 MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/cubie
 PORT=5051
@@ -107,6 +119,7 @@ NODE_ENV=development
 ```
 
 #### クライアント設定（`/client/.env`）
+
 ```env
 VITE_API_BASE_URL=http://localhost:5001
 VITE_CHAT_SERVER_URL=http://localhost:5051
@@ -116,16 +129,19 @@ VITE_APP_SERVICES_APP_ID=your_app_id
 ### アプリケーションの起動
 
 #### 開発環境
+
 ```bash
 npm run dev
 ```
 
 以下の3つのサービスが同時に起動します：
+
 - フロントエンド: http://localhost:5173 (または5174)
 - バックエンド API: http://localhost:5001
 - チャットサーバー: http://localhost:5051
 
 #### 本番用ビルド
+
 ```bash
 npm run build
 ```
@@ -180,23 +196,27 @@ npm test
 ## 📚 API ドキュメント
 
 ### 認証エンドポイント
+
 - `POST /api/auth/login` - ユーザーログイン
 - `POST /api/auth/admin/login` - 管理者ログイン
 - `GET /api/auth/logout` - ログアウト
 - `GET /api/auth/profile` - 現在のユーザー情報取得
 
 ### 宿題エンドポイント
+
 - `POST /api/homework` - 宿題作成
 - `GET /api/homework` - 宿題一覧取得
 - `PUT /api/homework/:id` - 宿題更新
 - `DELETE /api/homework/:id` - 宿題削除
 
 ### コンテンツエンドポイント
+
 - `POST /api/contents` - ファイルアップロード
 - `GET /api/contents` - コンテンツ一覧取得
 - `DELETE /api/contents/:id` - ファイル削除
 
 ### チャットエンドポイント
+
 - Socket.IOを使用したリアルタイムメッセージング
 - グループ作成・管理
 - メッセージ履歴取得
@@ -226,20 +246,25 @@ CLIENT_ORIGIN_URL=http://localhost:5174
 ## ⚠️ 重要な注意事項
 
 ### AWS S3の設定が必須
+
 ファイルのアップロード・ダウンロード機能を使用する場合、AWS S3の認証情報が必要です。バケットを作成し、サーバーの`.env`ファイルに認証情報を設定してください。
 
 ### MongoDBの接続確認
+
 MongoDBへの接続には、`.env`ファイルの`MONGO_URI`が正しく設定されていることを確認してください。
 
 ### ポート番号の確認
+
 5001、5051、5173/5174ポートが使用可能であることを確認してください。
 
 ## 🐛 トラブルシューティング
 
 ### CORSエラーが発生する
+
 サーバー`.env`の`CLIENT_ORIGIN_URL`がフロントエンドのURL（ポート番号含む）に一致していることを確認してください。
 
 ### ポートがすでに使用されている
+
 ポートが既に使用されている場合、以下のコマンドで強制終了してください：
 
 ```bash
@@ -248,6 +273,7 @@ lsof -ti:5001 | xargs kill -9
 ```
 
 ### MongoDBへの接続に失敗する
+
 - MongoDBのURIが正しいことを確認してください
 - MongoDB Atlasの場合、IPアドレスがホワイトリストに登録されているか確認してください
 - URIのデータベース名が正しいか確認してください
@@ -265,4 +291,4 @@ lsof -ti:5001 | xargs kill -9
 民事上の損害賠償請求
 使用差し止め請求
 刑事告訴（著作権法違反）
-本ソフトウェアの利用を希望される場合は、必ず Impacto 制作メンバーまでご連絡ください。
+本ソフトウェアの利用を希望される場合は、必ず Cubie 制作メンバーまでご連絡ください。
