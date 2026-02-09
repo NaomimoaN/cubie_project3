@@ -2,7 +2,7 @@
 // express library is actually inside the node_modules, the one inside the server folder;
 // import express from 'express';
 // @google/generative-ai is the google Node.js SDK
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import asyncHandler from "express-async-handler";
 // bodyParser and cors are for AI;
 // Remember to install body-parser later;
@@ -24,7 +24,9 @@ const API_KEY = process.env.GEMINI_API_KEY;
 // const API_KEY = "abc";
 
 if (!API_KEY) {
-  console.error("GEMINI_API_KEY not found in environment variables. Please set it in your .env file.");
+  console.error(
+    "GEMINI_API_KEY not found in environment variables. Please set it in your .env file.",
+  );
   // Optionally, you could exit the process to prevent failed AI calls. GOOD PRACTICE;
   // Here the process comes from NodeJS.process. NodeJs could be a global object;
   process.exit(1);
@@ -33,7 +35,7 @@ if (!API_KEY) {
 // genAI is the object to interact with Gemini API. It encapsulates all authentication details and provides method to access its models;
 const genAI = new GoogleGenerativeAI(API_KEY);
 // This model object is used to send and receive message.
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" }); // You can use "gemini-pro" for text-only, or "gemini-pro-vision" for multimodal
+const model = genAI.getGenerativeModel({ model: "gemini-1.0-pro" }); // Text-only model with broad v1beta support
 
 // The following code is the heart of AI interaction;
 // The Express Router object will handle HTTP POST requests; POST requests mean you send data to the server;
@@ -47,7 +49,11 @@ const sendDataToAI = asyncHandler(async (req, res) => {
     // req.body contains the data from frontend.
     // In app.js, you need app.use(express.json()); Express will parses incoming JSON data;
     const { subjectName, grade, weekContentDescription } = req.body;
-    console.log("Line50-BtoA-Just want to Double check ", { subjectName, grade, weekContentDescription });
+    console.log("Line50-BtoA-Just want to Double check ", {
+      subjectName,
+      grade,
+      weekContentDescription,
+    });
     // { message, history } is JS destructure. The whole thing will extract properties named message and history and then assign each to new message and history variables;
     // const { message, history } = req.body; // 'message' is the user's new input, 'history' is previous conversation
 
@@ -65,12 +71,20 @@ const sendDataToAI = asyncHandler(async (req, res) => {
     To wrap the second part of the question, replace the 0 with 1 in the tags such as q11s, q11e, o11s, o11e, o12s, o12e, o13s, o13e, o14s, o14e, c11s, c11e, e11s, e11e.
     For the third question, replace the 0 with 2 in the tags such as q21s, q21e, o21s, o21e, o22s, o22e, o23s, o23e, o24s, o24e, c21s, c21e, e21s, e21e.
     Use this pattern for all ten questions.
-    `
-    if (!startPrompt || typeof startPrompt !== 'string' || startPrompt.trim().length === 0) {
+    `;
+    if (
+      !startPrompt ||
+      typeof startPrompt !== "string" ||
+      startPrompt.trim().length === 0
+    ) {
       // When the message is empty, or maybe I should also check the message lenght at the frontend
       // the return will end the execution.
       // give a status of 400 and a json reponse;
-      return res.status(400).json({ error: 'Invalid message! Message must be a non-empty string.' });
+      return res
+        .status(400)
+        .json({
+          error: "Invalid message! Message must be a non-empty string.",
+        });
     }
 
     // Validation to history;
@@ -109,7 +123,6 @@ const sendDataToAI = asyncHandler(async (req, res) => {
 
     // send the aiResponse back to the react frontend; aka client side;
     res.json(text);
-
   } catch (error) {
     // The error message only appears in backend;
     console.error("Error calling Gemini API:", error);
